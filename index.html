@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Johanna's Website</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        color: white;
+        margin-top: 20px;
+    }
+
+    h2 {
+        color: #333;
+    }
+
+    p {
+        color: #444;
+    }
+
+    form {
+        background: white;
+        padding: 20px;
+        margin: 30px auto;
+        width: 300px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    input, textarea {
+        width: 90%;
+        padding: 10px;
+        margin: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        background: #007BFF;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    #output {
+        background: white;
+        margin: 20px auto;
+        padding: 15px;
+        width: 300px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+<body>
+
+    <h1>Hello, I'm Johanna 👋</h1>
+
+    <p>Welcome to my first website. I am learning full stack development.</p>
+
+    <h2>About Me</h2>
+    <p>I am passionate about learning coding and building real projects.</p>
+
+    <h2>My Goals</h2>
+    <ul>
+        <li>Learn HTML</li>
+        <li>Learn JavaScript</li>
+        <li>Become a Full Stack Developer</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Email, johannanjoroge4@gmail.com</p>
+
+    <button>Click Me</button>
+<h2>Contact Form</h2>
+
+</body>
+</html>
+
+<h2>Contact Me</h2>
+
+<form>
+    <label>Name:</label><br>
+    <input type="text" placeholder="Johanna Njoroge"><br><br>
+     <label>Phone number:</label><br>
+     <input type="text" placeholder="0714209019"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" placeholder=johannanjoroge4@gmail.com
+
+    <label>Message:</label><br>
+    <textarea placeholder="I love becoming a full stack designer"></textarea><br><br>
+
+    <button type="submit">Send</button>
+
+
+<script>
+    function showMessage() {
+        alert("Hello Johanna! Your button is working 🎉");
+    }
+</script>
+<script>
+function submitForm() {
+    var name = document.getElementById("name").value;
+var email = document.getElementById("email").value;
+var message = document.getElementById("message").value;
+document.getElementById("name").value = "";
+document.getElementById("email").value = "";
+document.getElementById("message").value = "";
+if (name === "" || email === "" || message === "") {
+    alert("Please fill all fields");
+    return;
+}
+var newEntry =
+"<p><b>Name:</b> " + name + "<br>" +
+"<b>Email:</b> " + email + "<br>" +
+"<b>Message:</b> " + message + "</p><hr>";
+
+document.getElementById("output").innerHTML += newEntry;
+localStorage.setItem("formData", document.getElementById("output").innerHTML);
+window.onload = function() {
+    var savedData = localStorage.getItem("formData");
+
+    if (savedData) {
+        document.getElementById("output").innerHTML = savedData;
+    }
+}
+}
+</script>
+<div id="output"></div>
+</body>
